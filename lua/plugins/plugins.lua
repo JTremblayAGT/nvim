@@ -3,8 +3,18 @@ return {
   { "KnoP-01/vim-tp" },
   { "wannesm/wmnusmv.vim" },
   {
+    "stevearc/conform.nvim",
+    opts = function(_, opts)
+      opts.formatters_by_ft = opts.formatters_by_ft or {}
+      opts.formatters_by_ft.cs = {}
+    end,
+  },
+  {
     "neovim/nvim-lspconfig",
     opts = {
+      inlay_hints = {
+        enabled = true,
+      },
       servers = {
         ["*"] = {
           keys = {
@@ -16,37 +26,31 @@ return {
         fanuctp = {
           -- server opts here
         },
+        pyright = {
+          mason = false,
+          autostart = false,
+        },
+        omnisharp = {
+          enable_editorconfig_support = true,
+          enable_roslyn_analyzers = true,
+          organize_imports_on_format = true,
+          enable_import_completion = true,
+        },
+        ruff_lsp = {},
       },
       setup = {
         fanuctp = function(_, opts)
-          local lspconfig = require("lspconfig")
-          local configs = require("lspconfig.configs")
-          local util = require("lspconfig.util")
-
-          if not configs.fanuctp then
-            configs.fanuctp = {
-              default_config = {
-                cmd = {
-                  "FanucLSP.exe",
-                },
-                filetypes = {
-                  "tp",
-                  "karel",
-                },
-                single_file_support = true,
-                root_dir = util.root_pattern(".git", "."),
-                settings = {
-                  -- default settings here
-                },
-              },
-              commands = {},
-              docs = {
-                description = [[ 
-                ]],
-              },
-            }
-          end
-          lspconfig.fanuctp.setup(opts)
+          vim.lsp.config("fanuctp", {
+            cmd = {
+              "FanucLSP.exe",
+            },
+            filetypes = {
+              "tp",
+              "karel",
+            },
+            root_markers = { ".git", "." },
+          })
+          vim.lsp.enable("fanuctp")
         end,
       },
     },
@@ -76,4 +80,16 @@ return {
       },
     },
   },
+  {
+    "CopilotC-Nvim/CopilotChat.nvim",
+    ops = {
+      model = "gpt-5.3-codex",
+    },
+  },
+  --{
+  --  "nvim-telescope/telescope-project.nvim",
+  --  config = function()
+  --    require("telescope").extensions.project.project({ manual = true })
+  --  end,
+  --},
 }

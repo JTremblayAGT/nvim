@@ -1,6 +1,7 @@
 return {
-  { "morhetz/gruvbox" },
-
+  {
+    "morhetz/gruvbox",
+  },
   {
     "LazyVim/LazyVim",
     opts = {
