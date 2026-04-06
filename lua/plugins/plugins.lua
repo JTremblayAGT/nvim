@@ -82,9 +82,17 @@ return {
   },
   {
     "CopilotC-Nvim/CopilotChat.nvim",
-    ops = {
-      model = "gpt-5.3-codex",
+    opts = {
+      model = "gemini-2.5-pro",
     },
+  },
+  {
+    "zbirenbaum/copilot.lua",
+    config = function()
+      require("copilot").setup({
+        copilot_model = "gemini-2.5-pro",
+      })
+    end,
   },
   --{
   --  "nvim-telescope/telescope-project.nvim",
