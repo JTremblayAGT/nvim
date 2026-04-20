@@ -11,4 +11,4 @@ vim.o.shiftwidth = 4 -- Number of spaces inserted when indenting
 vim.o.clipboard = "unnamedplus" -- use system clipboard (bidirectional)
 vim.g.root_spec = { "cwd" }
 
-vim.g.ai_cmp = false
+--vim.g.ai_cmp = false

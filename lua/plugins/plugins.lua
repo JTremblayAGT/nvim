@@ -80,20 +80,20 @@ return {
       },
     },
   },
-  {
-    "CopilotC-Nvim/CopilotChat.nvim",
-    opts = {
-      model = "gemini-2.5-pro",
-    },
-  },
-  {
-    "zbirenbaum/copilot.lua",
-    config = function()
-      require("copilot").setup({
-        copilot_model = "gemini-2.5-pro",
-      })
-    end,
-  },
+  --{
+  --  "CopilotC-Nvim/CopilotChat.nvim",
+  --  opts = {
+  --    model = "claude-sonnet-4.6",
+  --  },
+  --},
+  --{
+  --  "zbirenbaum/copilot.lua",
+  --  config = function()
+  --    require("copilot").setup({
+  --      copilot_model = "gpt-41-copilot",
+  --    })
+  --  end,
+  --},
   --{
   --  "nvim-telescope/telescope-project.nvim",
   --  config = function()
