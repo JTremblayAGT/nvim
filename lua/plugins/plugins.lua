@@ -31,7 +31,7 @@ return {
           autostart = false,
         },
         omnisharp = {
-          enable_editorconfig_support = true,
+          enable_editorconfig_support = false,
           enable_roslyn_analyzers = true,
           organize_imports_on_format = true,
           enable_import_completion = true,
@@ -79,6 +79,67 @@ return {
         { name = "luasnip" },
       },
     },
+    {
+      "coder/claudecode.nvim",
+      dependencies = { "folke/snacks.nvim" },
+      opts = {
+        terminal_cmd = "claude", -- Point to local installation
+        -- Diff Integration
+        diff_opts = {
+          layout = "vertical", -- "vertical" or "horizontal"
+          open_in_new_tab = false,
+          keep_terminal_focus = false, -- If true, moves focus back to terminal after diff opens
+          hide_terminal_in_new_tab = false,
+          -- on_new_file_reject = "keep_empty", -- "keep_empty" or "close_window"
+
+          -- Legacy aliases (still supported):
+          -- vertical_split = true,
+          open_in_current_tab = true,
+        },
+      },
+      config = true,
+    },
+    --{
+    --  "milanglacier/minuet-ai.nvim",
+    --  config = function()
+    --    require("minuet").setup({
+    --      virtualtext = {
+    --        auto_trigger_ft = {},
+    --        keymap = {
+    --          -- accept whole completion
+    --          accept = "<A-A>",
+    --          -- accept one line
+    --          accept_line = "<A-a>",
+    --          -- accept n lines (prompts for number)
+    --          -- e.g. "A-z 2 CR" will accept 2 lines
+    --          accept_n_lines = "<A-z>",
+    --          -- Cycle to prev completion item, or manually invoke completion
+    --          prev = "<A-[>",
+    --          -- Cycle to next completion item, or manually invoke completion
+    --          next = "<A-]>",
+    --          dismiss = "<A-e>",
+    --        },
+    --      },
+    --      provider_options = {
+    --        max_tokens = 256,
+    --        model = "claude-haiku-4.5",
+    --        system = "see [Prompt] section for the default value",
+    --        few_shots = "see [Prompt] section for the default value",
+    --        chat_input = "See [Prompt Section for default value]",
+    --        stream = true,
+    --        api_key = "ANTHROPIC_API_KEY",
+    --        end_point = "https://api.anthropic.com/v1/messages",
+    --        optional = {
+    --          -- pass any additional parameters you want to send to claude request,
+    --          -- e.g.
+    --          -- stop_sequences = nil,
+    --        },
+    --        -- a list of functions to transform the endpoint, header, and request body
+    --        transform = {},
+    --      },
+    --    })
+    --  end,
+    --},
   },
   --{
   --  "CopilotC-Nvim/CopilotChat.nvim",

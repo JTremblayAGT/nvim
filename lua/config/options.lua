@@ -10,5 +10,17 @@ vim.o.softtabstop = 4 -- Number of spaces inserted instead of a TAB character
 vim.o.shiftwidth = 4 -- Number of spaces inserted when indenting
 vim.o.clipboard = "unnamedplus" -- use system clipboard (bidirectional)
 vim.g.root_spec = { "cwd" }
+vim.o.autoread = true -- Automatically read changed files
+vim.g.autoformat = false
 
---vim.g.ai_cmp = false
+vim.g.ai_cmp = false
+
+--vim.cmd([[
+--	   set noshelltemp
+--	   let &shell = 'powershell'
+--	   let &shellcmdflag = '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command '
+--	   let &shellcmdflag .= '[Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();'
+--	   let &shellcmdflag .= '$PSDefaultParameterValues[''Out-File:Encoding'']=''utf8'';'
+--	   let &shellpipe  = '> %s 2>&1'
+--	   set shellquote= shellxquote=
+--  ]])

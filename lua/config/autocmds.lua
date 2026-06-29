@@ -9,18 +9,18 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
-vim.api.nvim_create_autocmd("BufWritePost", {
-  pattern = "*.cs",
-  callback = function()
-    vim.fn.jobstart({ "dotnet", "format" }, { cwd = vim.fn.expand("%:p:h") })
-  end,
-})
+--vim.api.nvim_create_autocmd("BufWritePost", {
+--  pattern = "*.cs",
+--  callback = function()
+--    vim.fn.jobstart({ "dotnet", "format" }, { cwd = vim.fn.expand("%:p:h") })
+--  end,
+--})
 
-vim.api.nvim_create_autocmd("FileChangedShell", {
-  callback = function()
-    vim.cmd("let v:fcs_choice = ''")
-  end,
-})
+--vim.api.nvim_create_autocmd("FileChangedShell", {
+--  callback = function()
+--    vim.cmd("let v:fcs_choice = ''")
+--  end,
+--})
 
 vim.api.nvim_create_autocmd("ColorScheme", {
   pattern = "*",
@@ -34,4 +34,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function()
     vim.api.nvim_set_hl(0, "NonText", { fg = "#9DA9A0" })
   end,
+})
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  pattern = "*",
+  command = "if mode() != 'c' | checktime | endif",
+})
+
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+  pattern = "*",
+  command = "echohl WarningMsg | echo 'File changed on disk. Buffer reloaded.' | echohl None",
 })
