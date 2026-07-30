@@ -38,7 +38,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
   pattern = "*",
-  command = "if mode() != 'c' | checktime | endif",
+  callback = function()
+    if not vim.bo.diff and vim.fn.mode() ~= "c" then
+      vim.cmd("checktime")
+    end
+  end,
 })
 
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
