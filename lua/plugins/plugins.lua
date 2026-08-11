@@ -1,7 +1,4 @@
 return {
-  { "simonl91/fanuc-karel-diagnostics.nvim" },
-  { "KnoP-01/vim-tp" },
-  { "wannesm/wmnusmv.vim" },
   {
     "stevearc/conform.nvim",
     opts = function(_, opts)
@@ -63,54 +60,53 @@ return {
     },
   },
   {
-    "nickjvandyke/opencode.nvim",
-    version = "*", -- Latest stable release
+    "sudo-tee/opencode.nvim",
     config = function()
-      ---@type opencode.Opts
-      vim.g.opencode_opts = {
-      -- Your configuration, if any; goto definition on the type for details
-      }
-
-      vim.o.autoread = true -- Required for `vim.g.opencode_opts.events.reload`
-
-      -- Recommended/example keymaps
-      vim.keymap.set({ "n", "x" }, "<leader>oa", function() require("opencode").ask("@this: ") end, { desc = "Ask OpenCode…" })
-      vim.keymap.set({ "n", "x" }, "<leader>os", function() require("opencode").select() end,       { desc = "Select OpenCode…" })
-
-      vim.keymap.set({ "n", "x" }, "go",  function() return require("opencode").operator("@this ") end,        { desc = "Append range to OpenCode", expr = true })
-      vim.keymap.set("n",          "goo", function() return require("opencode").operator("@this ") .. "_" end, { desc = "Append line to OpenCode", expr = true })
-
-      vim.keymap.set("n", "<S-C-u>", function() require("opencode").command("session.half.page.up") end,   { desc = "Scroll OpenCode up" })
-      vim.keymap.set("n", "<S-C-d>", function() require("opencode").command("session.half.page.down") end, { desc = "Scroll OpenCode down" })
-
-      vim.keymap.set("n", "<leader>oc", function() vim.api.nvim_feedkeys("da", "", false) end, { desc = "Accept/commit OpenCode edit" })
-      vim.keymap.set("n", "<leader>or", function() vim.api.nvim_feedkeys("dr", "", false) end, { desc = "Reject OpenCode edit" })
-
-      require("snacks").setup({
-        input = {
-          enabled = true, -- Enhances Ask
-        },
-        picker = {
-          enabled = true, -- Enhances Select
-          win = {
-            input = {
-              keys = {
-                ["<a-o>"] = { "opencode_send", mode = { "n", "i" } },
-              },
-            },
-          },
-          actions = {
-            opencode_send = function(picker) ---@param picker snacks.Picker
-              local items = vim.tbl_map(function(item) ---@param item snacks.picker.Item
-                return item.file
-                    and require("opencode").format({ path = item.file, from = item.pos, to = item.end_pos })
-                  or item.text
-              end, picker:selected({ fallback = true }))
-              require("opencode").prompt(table.concat(items, ", ") .. " ")
-            end,
-          },
-        },
-      })
+      require("opencode").setup({})
     end,
-  },
+    dependencies = {
+      {
+        "MeanderingProgrammer/render-markdown.nvim",
+        opts = {
+          anti_conceal = { enabled = false },
+          file_types = { 'markdown', 'opencode_output' },
+        },
+        ft = { 'markdown', 'Avante', 'copilot-chat', 'opencode_output' },
+      },
+      -- Optional, for file mentions and commands completion, pick only one
+      --'saghen/blink.cmp',
+      'hrsh7th/nvim-cmp',
+
+      -- Optional, for file mentions picker, pick only one
+      'folke/snacks.nvim',
+      -- 'nvim-telescope/telescope.nvim',
+      -- 'ibhagwan/fzf-lua',
+      -- 'nvim_mini/mini.nvim',
+    },
+  }
+  --{
+  --  "nickjvandyke/opencode.nvim",
+  --  version = "*", -- Latest stable release
+  --  config = function()
+  --    ---@type opencode.Opts
+  --    vim.g.opencode_opts = {
+  --    -- Your configuration, if any; goto definition on the type for details
+  --    }
+
+  --    vim.o.autoread = true -- Required for `vim.g.opencode_opts.events.reload`
+
+  --    -- Recommended/example keymaps
+  --    vim.keymap.set({ "n", "x" }, "<leader>oa", function() require("opencode").ask("@this: ") end, { desc = "Ask OpenCode…" })
+  --    vim.keymap.set({ "n", "x" }, "<leader>os", function() require("opencode").select() end,       { desc = "Select OpenCode…" })
+
+  --    vim.keymap.set({ "n", "x" }, "go",  function() return require("opencode").operator("@this ") end,        { desc = "Append range to OpenCode", expr = true })
+  --    vim.keymap.set("n",          "goo", function() return require("opencode").operator("@this ") .. "_" end, { desc = "Append line to OpenCode", expr = true })
+
+  --    vim.keymap.set("n", "<S-C-u>", function() require("opencode").command("session.half.page.up") end,   { desc = "Scroll OpenCode up" })
+  --    vim.keymap.set("n", "<S-C-d>", function() require("opencode").command("session.half.page.down") end, { desc = "Scroll OpenCode down" })
+
+  --    vim.keymap.set("n", "<leader>oc", function() vim.api.nvim_feedkeys("da", "", false) end, { desc = "Accept/commit OpenCode edit" })
+  --    vim.keymap.set("n", "<leader>or", function() vim.api.nvim_feedkeys("dr", "", false) end, { desc = "Reject OpenCode edit" })
+  --  end,
+  --},
 }

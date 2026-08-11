@@ -1,11 +1,11 @@
 return {
-  {
-    "morhetz/gruvbox",
-  },
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "gruvbox",
-    },
-  },
+--  {
+--    "morhetz/gruvbox",
+--  },
+--  {
+--    "LazyVim/LazyVim",
+--    opts = {
+--      colorscheme = "gruvbox",
+--    },
+--  },
 }
